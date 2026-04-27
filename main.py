@@ -1,5 +1,14 @@
 
 
+def get_number(message):
+    while True:
+        try:
+            number = int(input(message))
+            return number
+        except ValueError:
+            print("Ошибка: нужно ввести число.")
+
+
 def max_number(a, b):
     if a > b:
         return a
@@ -24,7 +33,10 @@ def test_max_number():
     assert max_number(7, 7) == 7
 
 
-print(max_number(5, 7))
+a = get_number("Введите первое число: ")
+b = get_number("Введите второе число: ")
+result = max_number(a, b)
+print("Наибольшее число:", result)
 
 for n in even_numbers(17):
     print(n)
